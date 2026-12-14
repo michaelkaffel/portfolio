@@ -4,6 +4,7 @@ import wwtScreenshot from '../assets/images/wwt-screenshot-maps.webp';
 import ocmScreenshot from '../assets/images/ocm-home.webp';
 import pinkPonyScreenshot from '../assets/images/pink-pony-home.webp';
 import rbScreenshot from '../assets/images/rb-home.webp';
+import mmmScreenshot from '../assets/images/mmm-home.webp';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import Bullet from '../components/Bullet';
 
@@ -12,6 +13,7 @@ const stack = ['React', 'Node.js', 'Express', 'MongoDB', 'Playwright', 'Google C
 const ocmStack = ['React', 'Vite', 'React Router', 'Tailwind CSS', 'Vercel Edge Functions', 'EmailJS']
 const rbStack = ['Next.js', 'Stripe','Supabase', 'Cloudflare R2', 'Resend', 'Netlify']
 const pinkPonyStack = ['Next.js', 'TypeScript', 'CSS Modules', 'Cloudflare Pages', 'GitHub Actions', 'Wrangler', 'Google Analytics 4', 'GitHub Contents API']
+const mmmStack = ['Astro', 'TypeScript', 'Cloudflare Workers', 'Cloudflare Turnstile', 'Resend', 'Cal.com', 'Google Analytics 4']
 
 const Projects = () => {
     useDocumentTitle('Projects');
@@ -319,14 +321,69 @@ const Projects = () => {
                         </div>
 
 
-                        {/* Placeholder — new project coming soon */}
-                        <div className='border border-dashed border-moss-border rounded-2xl p-8 flex flex-col items-center justify-center text-center gap-2 min-h-[200px]'>
-                            <p className='text-moss-text-secondary text-sm font-mono uppercase tracking-widest'>
-                                New Project
-                            </p>
-                            <p className='text-moss-text-secondary text-sm'>
-                                Coming soon
-                            </p>
+                        {/* Mountain Medicine Massage */}
+                        <div className='bg-moss-surface border border-moss-border rounded-2xl p-8 flex flex-col gap-4'>
+                            <div className='flex flex-col gap-1'>
+                                <p className='text-moss-amber font-mono text-xs uppercase tracking-widest'>
+                                    Client Project
+                                </p>
+                                <h3 className='text-xl font-bold text-moss-text-primary'>
+                                    Mountain Medicine Massage
+                                </h3>
+                                <a
+                                    href='https://mtnmedmassage.com/'
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    className='group block my-2'
+                                >
+                                    <img
+                                        src={mmmScreenshot}
+                                        alt='Mountain Medicine Massage homepage screenshot (opens live site)'
+                                        loading='lazy'
+                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-moss-border group-hover:border-moss-green transition-colors duration-200'
+                                    />
+                                </a>
+                                <p className='text-moss-text-secondary text-sm leading-relaxed'>
+                                    A single-page marketing site for a licensed massage therapist in
+                                    Port Angeles, WA, built from an approved design mockup. Astro
+                                    prerenders the page to static HTML with no framework runtime, and a
+                                    single Cloudflare Worker route handles newsletter signups. Includes
+                                    Cal.com popup booking, consent-gated analytics, local-business
+                                    structured data, and separate staging and production environments.
+                                </p>
+                            </div>
+
+                            <div className='flex flex-col gap-2'>
+                                <h4 className='text-moss-green font-semibold text-xs uppercase tracking-widest font-mono'>
+                                    Key Challenges Solved
+                                </h4>
+                                <ul className='flex flex-col gap-1.5'>
+                                    {[
+                                        'Built a bot-resistant newsletter signup on a Cloudflare Worker: a honeypot field, server-side Turnstile verification, then contact creation in Resend. Duplicate signups return the same success response, so the form never reveals who is already subscribed.',
+                                        'Made search indexing opt-in: only a build with PUBLIC_SITE_ENV=production can be indexed, so a misconfigured deploy defaults to noindex. Staging also allows crawlers on purpose so they can see that noindex tag, and it sits behind Cloudflare Access.',
+                                        'Replaced Cal.com\'s auto-binding, which sometimes let the link through and loaded cal.com in the page, with a custom click handler that opens the booking popup and cancels the link. Early clicks are queued, and the plain link still works without JavaScript.',
+                                        'Met WCAG 2.2 AA and Washington State requirements: a contrast audit of every brand color pairing, keyboard focus kept clear of the cookie banner, the therapist\'s license number shown as state law requires, and a My Health My Data Act privacy notice.',
+                                    ].map((item) => (
+                                        <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                            <Bullet />
+                                            {item}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <ShimmerTags items={mmmStack} />
+
+                            <div className='flex flex-wrap gap-3 pt-1'>
+                                <a
+                                    href='https://mtnmedmassage.com/'
+                                    target='_blank'
+                                    rel='noopener noreferrer'
+                                    className='bg-moss-amber hover:bg-moss-amber-bright text-moss-deep font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
+                                >
+                                    Live Site →
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </section>
