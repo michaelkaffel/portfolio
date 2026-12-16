@@ -14,8 +14,8 @@ const QATesting = () => {
     return (
         <div className='min-h-screen'>
             <div className='max-w-5xl mx-auto px-6 py-20'>
-                <h1 className='text-4xl font-bold text-moss-text-primary mb-4'>QA & Testing</h1>
-                <p className='text-moss-text-secondary mb-16 max-w-xl leading-relaxed'>
+                <h1 className='text-4xl font-bold text-ink-heading mb-4'>QA & Testing</h1>
+                <p className='text-ink-body mb-16 max-w-xl leading-relaxed'>
                     I approach quality as a discipline, not an afterthought. Whether writing
                     automated test suites or validating releases manually, I care about
                     catching issues before users do.
@@ -23,15 +23,15 @@ const QATesting = () => {
 
                 {/* Playwright Suite */}
                 <section className='mb-16'>
-                    <p className='text-moss-amber font-mono text-xs uppercase tracking-widest mb-4'>
+                    <p className='text-accent font-mono text-xs uppercase tracking-widest mb-4'>
                         Automated Testing
                     </p>
-                    <div className='bg-moss-surface border border-moss-border rounded-2xl p-8 flex flex-col gap-6'>
+                    <div className='bg-surface-card border border-line rounded-2xl p-8 flex flex-col gap-6'>
                         <div>
-                            <h2 className='text-2xl font-bold text-moss-text-primary mb-2'>
+                            <h2 className='text-2xl font-bold text-ink-heading mb-2'>
                                 Playwright E2E Suite — Where Was That
                             </h2>
-                            <p className='text-moss-text-secondary leading-relaxed'>
+                            <p className='text-ink-body leading-relaxed'>
                                 A full end-to-end test suite covering the complete user journey
                                 of Where Was That. Written in Playwright with a shared browser
                                 context across hooks for realistic session simulation.
@@ -40,7 +40,7 @@ const QATesting = () => {
 
                         {/* Video Demo */}
                         <div>
-                            <h3 className='text-moss-green font-semibold text-sm uppercase tracking-widest font-mono mb-4'>
+                            <h3 className='text-link font-semibold text-sm uppercase tracking-widest font-mono mb-4'>
                                 Test Suite in Action
                             </h3>
                             <video
@@ -49,13 +49,13 @@ const QATesting = () => {
                                 muted
                                 loop
                                 playsInline
-                                className='w-full rounded-xl border border-moss-border'
+                                className='w-full rounded-xl border border-line'
                             />
                         </div>
 
                         {/* Coverage */}
                         <div>
-                            <h3 className='text-moss-green font-semibold text-sm uppercase tracking-widest font-mono mb-4'>
+                            <h3 className='text-link font-semibold text-sm uppercase tracking-widest font-mono mb-4'>
                                 Coverage
                             </h3>
                             <ul className='flex flex-col gap-2'>
@@ -67,7 +67,7 @@ const QATesting = () => {
                                     'Account deletion and session teardown',
                                     'Edge cases: duplicate registration, invalid login',
                                 ].map((item) => (
-                                    <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                    <li key={item} className='text-ink-heading text-sm flex items-start gap-2'>
                                         <Bullet />
                                         {item}
                                     </li>
@@ -77,10 +77,10 @@ const QATesting = () => {
 
                         {/* Code snippet */}
                         <div>
-                            <h3 className='text-moss-green font-semibold text-sm uppercase tracking-widest font-mono mb-4'>
+                            <h3 className='text-link font-semibold text-sm uppercase tracking-widest font-mono mb-4'>
                                 Sample — Auth Flow
                             </h3>
-                            <pre className='bg-moss-deep border border-moss-border-subtle rounded-xl p-6 text-sm text-moss-text-primary font-mono overflow-x-auto leading-relaxed'>
+                            <pre className='bg-surface-alt border border-line-subtle rounded-xl p-6 text-sm text-ink-heading font-mono overflow-x-auto leading-relaxed'>
                                 {`test('should register a new user', async ({ page }) => {
   await page.goto('/');
   await openNav(page);
@@ -101,7 +101,7 @@ const QATesting = () => {
                                 href='https://github.com/michaelkaffel/where-was-that-fullstack/tree/main/e2e'
                                 target='_blank'
                                 rel='noopener noreferrer'
-                                className='border border-moss-green hover:border-moss-green-bright text-moss-green hover:text-moss-green-bright font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
+                                className='border border-link hover:border-link-hover text-link hover:text-link-hover font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
                             >
                                 View on GitHub →
                             </a>
@@ -112,12 +112,12 @@ const QATesting = () => {
 
                 {/* Manual QA */}
                 <section className='mb-16'>
-                    <p className='text-moss-green font-mono text-xs uppercase tracking-widest mb-4'>
+                    <p className='text-link font-mono text-xs uppercase tracking-widest mb-4'>
                         Manual QA Experience
                     </p>
-                    <div className='bg-moss-surface border border-moss-border rounded-2xl p-8 flex flex-col gap-4'>
-                        <h2 className='text-2xl font-bold text-moss-text-primary'>Nutritious Movement</h2>
-                        <p className='text-moss-text-secondary leading-relaxed'>
+                    <div className='bg-surface-card border border-line rounded-2xl p-8 flex flex-col gap-4'>
+                        <h2 className='text-2xl font-bold text-ink-heading'>Nutritious Movement</h2>
+                        <p className='text-ink-body leading-relaxed'>
                             Part of a small web team responsible for QA across both a WordPress
                             platform and a subsequent custom-built site — through a full platform
                             migration serving a global audience.
@@ -130,7 +130,7 @@ const QATesting = () => {
                                 'Cross-browser validation (Chrome, Firefox, Safari)',
                                 'Coordinated testing during full platform migration',
                             ].map((item) => (
-                                <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                <li key={item} className='text-ink-heading text-sm flex items-start gap-2'>
                                     <Bullet />
                                     {item}
                                 </li>
@@ -141,7 +141,7 @@ const QATesting = () => {
 
                 {/* Tools */}
                 <section>
-                    <p className='text-moss-green font-mono text-xs uppercase tracking-widest mb-6'>
+                    <p className='text-link font-mono text-xs uppercase tracking-widest mb-6'>
                         Tools & Methodologies
                     </p>
                     <div className='flex flex-wrap gap-3'>
