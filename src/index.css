@@ -1,26 +1,34 @@
 
 :root {
-  /* Backgrounds — darkest to lightest */
-  --moss-bg-deep: #141a14;      /* page background */
-  --moss-bg-base: #1a1f1a;      /* main sections */
-  --moss-bg-surface: #232a23;   /* cards, nav, footer */
-  --moss-bg-elevated: #2a3228;  /* hover states, active cards */
+  /* Backgrounds */
+  --bg-page: #fbf7f0;       /* page, nav, footer: cream (WWT cream / DBTR surface) */
+  --bg-alt: #f3ece1;        /* alternate sections, code blocks */
+  --bg-card: #ffffff;       /* cards, inputs */
+  --bg-hover: #f6e9df;      /* hover and active cards (DBTR terracotta tint) */
 
   /* Borders */
-  --moss-border: #3a4a3a;
-  --moss-border-subtle: #2e3a2e;
+  --line: #e3dacb;
+  --line-subtle: #eee6da;
 
   /* Text */
-  --moss-text-primary: #c8d5bb;   /* headings, primary content */
-  --moss-text-secondary: #7a8572; /* body, descriptions */
-  --moss-text-tertiary: #e3e8df;
-  --moss-text-muted: #5a6454;     /* placeholders, disabled */
+  --ink-heading: #16323e;   /* headings, primary content (WWT pine) */
+  --ink-body: #3e4c52;      /* body, descriptions */
+  --ink-muted: #5c6b70;     /* captions, placeholders, disabled */
 
   /* Accents */
-  --moss-green: #7ca982;          /* primary accent — links, tags, icons */
-  --moss-green-bright: #96c49c;   /* hover state for green */
-  --moss-amber: #d4a04a;          /* highlight spark — CTAs, active states */
-  --moss-amber-bright: #e0b565;   /* hover state for amber */
+  --accent: #a85a33;        /* buttons, eyebrows, active states (DBTR terracotta text) */
+  --accent-hover: #8a4524;
+  --accent-soft: #cf8b68;   /* large decoration, underlines (DBTR terracotta) */
+  --link: #3b6b78;          /* links, tags, icons, section labels (river) */
+  --link-hover: #2b5562;
+  --success: #56632a;       /* olive */
+  --error: #b3261e;
+
+  /* Home hero: text over the forest photo */
+  --forest-deep: #141a14;   /* photo overlay */
+  --on-image: #fbf7f0;      /* cream text on the photo */
+  --on-image-soft: #b9c8b4; /* sage subtitle on the photo */
+  --on-image-accent: #f6b37f; /* peach eyebrow and hover on the photo */
 }
 
 @tailwind base;
@@ -28,13 +36,13 @@
 @tailwind utilities;
 
 body {
-    background-color: var(--moss-bg-deep);
-    color: var(--moss-text-secondary);
+    background-color: var(--bg-page);
+    color: var(--ink-body);
 }
 
 .shimmer-tag {
-    background: var(--moss-bg-elevated);
-    transition: filter 2s ease-in-out;
+    background: var(--bg-hover);
+    transition: opacity 2s ease-in-out;
 }
 
 .ticker-track {
@@ -53,3 +61,18 @@ body {
 }
 
 
+
+/* Privacy & Accessibility modal: a closed <dialog> must keep display: none */
+.privacy-modal[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.privacy-modal:focus-visible {
+    outline: none;
+}
+
+/* page behind doesn't scroll while a dialog is open */
+html:has(dialog[open]) {
+    overflow: hidden;
+}

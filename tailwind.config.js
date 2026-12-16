@@ -4,33 +4,42 @@ export default {
   theme: {
     extend: {
       colors: {
-        moss: {
-          deep: 'var(--moss-bg-deep)',
-          base: 'var(--moss-bg-base)',
-          surface: 'var(--moss-bg-surface)',
-          elevated: 'var(--moss-bg-elevated)',
+        surface: {
+          page: 'var(--bg-page)',
+          alt: 'var(--bg-alt)',
+          card: 'var(--bg-card)',
+          hover: 'var(--bg-hover)',
         },
-        'moss-border': {
-          DEFAULT: 'var(--moss-border)',
-          subtle: 'var(--moss-border-subtle)',
+        line: {
+          DEFAULT: 'var(--line)',
+          subtle: 'var(--line-subtle)',
         },
-        'moss-text': {
-          primary: 'var(--moss-text-primary)',
-          secondary: 'var(--moss-text-secondary)',
-          tertiary: 'var(--moss-text-tertiary)',
-          muted: 'var(--moss-text-muted)',
+        ink: {
+          heading: 'var(--ink-heading)',
+          body: 'var(--ink-body)',
+          muted: 'var(--ink-muted)',
         },
-        'moss-green': {
-          DEFAULT: 'var(--moss-green)',
-          bright: 'var(--moss-green-bright)',
+        accent: {
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-hover)',
+          soft: 'var(--accent-soft)',
         },
-        'moss-amber': {
-          DEFAULT: 'var(--moss-amber)',
-          bright: 'var(--moss-amber-bright)',
+        link: {
+          DEFAULT: 'var(--link)',
+          hover: 'var(--link-hover)',
+        },
+        success: 'var(--success)',
+        error: 'var(--error)',
+        forest: {
+          deep: 'var(--forest-deep)',
+        },
+        'on-image': {
+          DEFAULT: 'var(--on-image)',
+          soft: 'var(--on-image-soft)',
+          accent: 'var(--on-image-accent)',
         },
       }
     },
   },
   plugins: [],
 }
-

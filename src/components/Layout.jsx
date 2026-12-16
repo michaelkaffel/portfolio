@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import NavBar from './NavBar';
 import Footer from './Footer';
 import ScrollToTop from './ScrollToTop';
+import PrivacyModal from './PrivacyModal';
 
 const Layout = () => {
     return (
@@ -12,6 +13,7 @@ const Layout = () => {
                 <Outlet />
             </main>
             <Footer />
+            <PrivacyModal />
         </div>
     );
 };

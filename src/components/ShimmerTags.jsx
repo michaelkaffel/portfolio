@@ -14,22 +14,23 @@ const ShimmerTags = ({ items, className, wrapperClassName, subtle }) => {
         <div className={wrapperClassName || 'flex flex-wrap gap-2'}>
             {items.map((item, i) => {
                 const distance = Math.abs(i - activeIndex);
-                const brightness = subtle
-                    ? (distance === 0 ? 1.3
-                        : distance === 1 ? 1.15
-                            : distance === 2 ? 1.05
-                                : 1)
-                    : (distance === 0 ? 1.2
-                        : distance === 1 ? 1.05
-                            : distance === 2 ? 0.85
-                                : distance === 3 ? 0.65
-                                    : 0.5);
+                // Fade toward the light background rather than darkening with a filter
+                const opacity = subtle
+                    ? (distance === 0 ? 1
+                        : distance === 1 ? 0.9
+                            : distance === 2 ? 0.8
+                                : 0.75)
+                    : (distance === 0 ? 1
+                        : distance === 1 ? 0.85
+                            : distance === 2 ? 0.7
+                                : distance === 3 ? 0.55
+                                    : 0.45);
 
                 return (
                     <span
                         key={item}
-                        style={{ filter: `brightness(${brightness})` }}
-                        className={className || 'shimmer-tag text-moss-green text-xs font-mono px-3 py-1 rounded-full border border-moss-border'}
+                        style={{ opacity }}
+                        className={className || 'shimmer-tag text-link text-xs font-mono px-3 py-1 rounded-full border border-line'}
                     >
                         {item}
                     </span>

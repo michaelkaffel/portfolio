@@ -21,18 +21,18 @@ const Projects = () => {
     return (
         <div className='min-h-screen'>
             <div className='max-w-5xl mx-auto px-6 py-20'>
-                <h1 className='text-4xl font-bold text-moss-text-primary mb-4'>Projects</h1>
-                <p className='text-moss-text-secondary mb-16 max-w-xl'>
+                <h1 className='text-4xl font-bold text-ink-heading mb-4'>Projects</h1>
+                <p className='text-ink-body mb-16 max-w-xl'>
                     A look at what I've built — from full-stack applications to the test
                     suites that back them up.
                 </p>
 
                 {/* Featured Project */}
                 <section className='mb-16'>
-                    <p className='text-moss-amber font-mono text-xs uppercase tracking-widest mb-4'>
+                    <p className='text-accent font-mono text-xs uppercase tracking-widest mb-4'>
                         Featured Project
                     </p>
-                    <div className='bg-moss-surface border border-moss-border rounded-2xl overflow-hidden'>
+                    <div className='bg-surface-card border border-line rounded-2xl overflow-hidden'>
                         <img
                             src={wwtScreenshot}
                             alt='Where Was That app screenshot'
@@ -42,8 +42,8 @@ const Projects = () => {
                         {/* Content */}
                         <div className='p-8 flex flex-col gap-6'>
                             <div className='flex flex-col gap-2'>
-                                <h2 className='text-2xl font-bold text-moss-text-primary'>Where Was That</h2>
-                                <p className='text-moss-text-secondary leading-relaxed'>
+                                <h2 className='text-2xl font-bold text-ink-heading'>Where Was That</h2>
+                                <p className='text-ink-body leading-relaxed'>
                                     A full-stack MERN application for tracking personal outdoor locations
                                     — campsites, hikes, and overlooks — with photo uploads, notes, map
                                     pins, and favorites. Built and deployed to production with Google
@@ -53,7 +53,7 @@ const Projects = () => {
 
                             {/* Challenges */}
                             <div className='flex flex-col gap-3'>
-                                <h3 className='text-moss-green font-semibold text-sm uppercase tracking-widest font-mono'>
+                                <h3 className='text-link font-semibold text-sm uppercase tracking-widest font-mono'>
                                     Key Challenges Solved
                                 </h3>
                                 <ul className='flex flex-col gap-2'>
@@ -61,7 +61,7 @@ const Projects = () => {
                                         'Adapted Express middleware for Google Cloud Functions\' HTTP pre-processing, including custom raw body restoration and query string parsing.',
                                         'Built a full Playwright E2E test suite covering auth flows, CRUD operations, and edge cases across the complete user journey.',
                                     ].map((item) => (
-                                        <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                        <li key={item} className='text-ink-heading text-sm flex items-start gap-2'>
                                             <Bullet />
                                             {item}
                                         </li>
@@ -78,7 +78,7 @@ const Projects = () => {
                                     href='https://where-was-that.com'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='bg-moss-amber hover:bg-moss-amber-bright text-moss-deep font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
+                                    className='bg-accent hover:bg-accent-hover text-white font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     Live Demo →
                                 </a>
@@ -86,13 +86,13 @@ const Projects = () => {
                                     href='https://github.com/michaelkaffel/where-was-that-fullstack'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='border border-moss-green hover:border-moss-green-bright text-moss-green hover:text-moss-green-bright font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
+                                    className='border border-link hover:border-link-hover text-link hover:text-link-hover font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     GitHub →
                                 </a>
                                 <Link
                                     to='/qa-testing'
-                                    className='border border-moss-green hover:border-moss-green-bright text-moss-green hover:text-moss-green-bright font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
+                                    className='border border-link hover:border-link-hover text-link hover:text-link-hover font-semibold px-5 py-2.5 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     View Test Suite →
                                 </Link>
@@ -103,18 +103,18 @@ const Projects = () => {
 
                 {/* Secondary Projects */}
                 <section>
-                    <p className='text-moss-green font-mono text-xs uppercase tracking-widest mb-6'>
+                    <p className='text-link font-mono text-xs uppercase tracking-widest mb-6'>
                         More Projects
                     </p>
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 
                         {/* OCM */}
-                        <div className='bg-moss-surface border border-moss-border rounded-2xl p-8 flex flex-col gap-4'>
+                        <div className='bg-surface-card border border-line rounded-2xl p-8 flex flex-col gap-4'>
                             <div className='flex flex-col gap-1'>
-                                <p className='text-moss-amber font-mono text-xs uppercase tracking-widest'>
+                                <p className='text-accent font-mono text-xs uppercase tracking-widest'>
                                     Client Project
                                 </p>
-                                <h3 className='text-xl font-bold text-moss-text-primary'>
+                                <h3 className='text-xl font-bold text-ink-heading'>
                                     Owl Chrysalis Medicine
                                 </h3>
                                 <a
@@ -127,10 +127,10 @@ const Projects = () => {
                                         src={ocmScreenshot}
                                         alt='Owl Chrysalis Medicine homepage screenshot (opens live site)'
                                         loading='lazy'
-                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-moss-border group-hover:border-moss-green transition-colors duration-200'
+                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-line group-hover:border-link transition-colors duration-200'
                                     />
                                 </a>
-                                <p className='text-moss-text-secondary text-sm leading-relaxed'>
+                                <p className='text-ink-body text-sm leading-relaxed'>
                                     Migrated a health coaching and podcast site from Wix to a custom
                                     React application with full SEO continuity — 301 redirects for all
                                     legacy URLs, per-route meta tags and Open Graph generated statically
@@ -140,7 +140,7 @@ const Projects = () => {
                             </div>
 
                             <div className='flex flex-col gap-2'>
-                                <h4 className='text-moss-green font-semibold text-xs uppercase tracking-widest font-mono'>
+                                <h4 className='text-link font-semibold text-xs uppercase tracking-widest font-mono'>
                                     Key Challenges Solved
                                 </h4>
                                 <ul className='flex flex-col gap-1.5'>
@@ -150,7 +150,7 @@ const Projects = () => {
                                         'Wrote a custom Node.js/Cheerio scraper to migrate 16 Wix articles to static markdown with frontmatter, handling edge cases like date field bleed and related-posts injection.',
                                         'Integrated the Buzzsprout RSS feed via Vercel Edge Functions with CDN-level caching; episode detail pages include an embedded player and lazy-loaded tabbed Show Notes, Chapters, and Transcript.',
                                     ].map((item) => (
-                                        <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                        <li key={item} className='text-ink-heading text-sm flex items-start gap-2'>
                                             <Bullet />
                                             {item}
                                         </li>
@@ -165,7 +165,7 @@ const Projects = () => {
                                     href='https://owlchrysalismedicine.com/'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='bg-moss-amber hover:bg-moss-amber-bright text-moss-deep font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
+                                    className='bg-accent hover:bg-accent-hover text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     Live Site →
                                 </a>
@@ -173,7 +173,7 @@ const Projects = () => {
                                     href='https://github.com/michaelkaffel/ocm-website'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='border border-moss-green hover:border-moss-green-bright text-moss-green hover:text-moss-green-bright font-semibold px-5 py-2 rounded-lg transition-colors duration-200 text-sm'
+                                    className='border border-link hover:border-link-hover text-link hover:text-link-hover font-semibold px-5 py-2 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     GitHub →
                                 </a>
@@ -183,12 +183,12 @@ const Projects = () => {
                         
 
                         {/* Pink Pony Cafe */}
-                        <div className='bg-moss-surface border border-moss-border rounded-2xl p-8 flex flex-col gap-4'>
+                        <div className='bg-surface-card border border-line rounded-2xl p-8 flex flex-col gap-4'>
                             <div className='flex flex-col gap-1'>
-                                <p className='text-moss-amber font-mono text-xs uppercase tracking-widest'>
+                                <p className='text-accent font-mono text-xs uppercase tracking-widest'>
                                     Client Project
                                 </p>
-                                <h3 className='text-xl font-bold text-moss-text-primary'>
+                                <h3 className='text-xl font-bold text-ink-heading'>
                                     Pink Pony Cafe
                                 </h3>
                                 <a
@@ -201,10 +201,10 @@ const Projects = () => {
                                         src={pinkPonyScreenshot}
                                         alt='Pink Pony Cafe homepage screenshot (opens live site)'
                                         loading='lazy'
-                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-moss-border group-hover:border-moss-green transition-colors duration-200'
+                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-line group-hover:border-link transition-colors duration-200'
                                     />
                                 </a>
-                                <p className='text-moss-text-secondary text-sm leading-relaxed'>
+                                <p className='text-ink-body text-sm leading-relaxed'>
                                     A three-page static marketing site built for Pink Pony Cafe with
                                     landing page, menu, and contact/directions pages. The menu is delivered
                                     as a downloadable PDF with a lightweight, password-protected backend so
@@ -216,7 +216,7 @@ const Projects = () => {
                             </div>
 
                             <div className='flex flex-col gap-2'>
-                                <h4 className='text-moss-green font-semibold text-xs uppercase tracking-widest font-mono'>
+                                <h4 className='text-link font-semibold text-xs uppercase tracking-widest font-mono'>
                                     Key Challenges Solved
                                 </h4>
                                 <ul className='flex flex-col gap-1.5'>
@@ -225,7 +225,7 @@ const Projects = () => {
                                         'Stacking-context regression from a speculative position: relative. A new stacking context on one section caused it to paint over an unrelated component\'s background graphic; resolved by removing the speculative positioning and introducing an explicit z-index scale.',
                                         'Privacy-conscious analytics across environments. Built a consent-gated GA4 component with environment-scoped Measurement IDs, keeping a staging property under my own account fully separate from the client\'s production property, and verified it doesn\'t fire until explicit consent.',
                                     ].map((item) => (
-                                        <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                        <li key={item} className='text-ink-heading text-sm flex items-start gap-2'>
                                             <Bullet />
                                             {item}
                                         </li>
@@ -240,7 +240,7 @@ const Projects = () => {
                                     href='https://pinkponycafe.com'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='bg-moss-amber hover:bg-moss-amber-bright text-moss-deep font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
+                                    className='bg-accent hover:bg-accent-hover text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     Live Site →
                                 </a>
@@ -249,12 +249,12 @@ const Projects = () => {
 
 
                         {/* Rethinking Broken */}
-                        <div className='bg-moss-surface border border-moss-border rounded-2xl p-8 flex flex-col gap-4'>
+                        <div className='bg-surface-card border border-line rounded-2xl p-8 flex flex-col gap-4'>
                             <div className='flex flex-col gap-1'>
-                                <p className='text-moss-amber font-mono text-xs uppercase tracking-widest'>
+                                <p className='text-accent font-mono text-xs uppercase tracking-widest'>
                                     Client Project
                                 </p>
-                                <h3 className='text-xl font-bold text-moss-text-primary'>
+                                <h3 className='text-xl font-bold text-ink-heading'>
                                     Rethinking Broken
                                 </h3>
                                 <a
@@ -267,10 +267,10 @@ const Projects = () => {
                                         src={rbScreenshot}
                                         alt='Rethinking Broken homepage screenshot (opens live site)'
                                         loading='lazy'
-                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-moss-border group-hover:border-moss-green transition-colors duration-200'
+                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-line group-hover:border-link transition-colors duration-200'
                                     />
                                 </a>
-                                <p className='text-moss-text-secondary text-sm leading-relaxed'>
+                                <p className='text-ink-body text-sm leading-relaxed'>
                                     Full e-commerce site for an author selling a book in four formats
                                     — paperback, hardcover, ebook, and audiobook. Stripe Checkout
                                     handles payments; digital buyers receive a time-limited download
@@ -281,7 +281,7 @@ const Projects = () => {
                             </div>
 
                             <div className='flex flex-col gap-2'>
-                                <h4 className='text-moss-green font-semibold text-xs uppercase tracking-widest font-mono'>
+                                <h4 className='text-link font-semibold text-xs uppercase tracking-widest font-mono'>
                                     Key Challenges Solved
                                 </h4>
                                 <ul className='flex flex-col gap-1.5'>
@@ -290,7 +290,7 @@ const Projects = () => {
                                         'Resolved a Stripe webhook / page-load race condition on the thank-you page using polling — the page repeatedly calls /api/order until the webhook has written the order to Supabase, then renders the order summary and download button.',
                                         'Enabled per-route OG metadata on a Next.js client component by splitting /shop/book into a server wrapper that exports metadata and a client BookContent.tsx that handles the paperback/hardcover toggle.',
                                     ].map((item) => (
-                                        <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                        <li key={item} className='text-ink-heading text-sm flex items-start gap-2'>
                                             <Bullet />
                                             {item}
                                         </li>
@@ -305,7 +305,7 @@ const Projects = () => {
                                     href='https://rethinkingbroken.com'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='bg-moss-amber hover:bg-moss-amber-bright text-moss-deep font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
+                                    className='bg-accent hover:bg-accent-hover text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     Live Site →
                                 </a>
@@ -313,7 +313,7 @@ const Projects = () => {
                                     href='https://github.com/michaelkaffel/rethinking-broken'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='border border-moss-green hover:border-moss-green-bright text-moss-green hover:text-moss-green-bright font-semibold px-5 py-2 rounded-lg transition-colors duration-200 text-sm'
+                                    className='border border-link hover:border-link-hover text-link hover:text-link-hover font-semibold px-5 py-2 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     GitHub →
                                 </a>
@@ -322,12 +322,12 @@ const Projects = () => {
 
 
                         {/* Mountain Medicine Massage */}
-                        <div className='bg-moss-surface border border-moss-border rounded-2xl p-8 flex flex-col gap-4'>
+                        <div className='bg-surface-card border border-line rounded-2xl p-8 flex flex-col gap-4'>
                             <div className='flex flex-col gap-1'>
-                                <p className='text-moss-amber font-mono text-xs uppercase tracking-widest'>
+                                <p className='text-accent font-mono text-xs uppercase tracking-widest'>
                                     Client Project
                                 </p>
-                                <h3 className='text-xl font-bold text-moss-text-primary'>
+                                <h3 className='text-xl font-bold text-ink-heading'>
                                     Mountain Medicine Massage
                                 </h3>
                                 <a
@@ -340,10 +340,10 @@ const Projects = () => {
                                         src={mmmScreenshot}
                                         alt='Mountain Medicine Massage homepage screenshot (opens live site)'
                                         loading='lazy'
-                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-moss-border group-hover:border-moss-green transition-colors duration-200'
+                                        className='w-full aspect-[16/10] object-cover object-top rounded-lg border border-line group-hover:border-link transition-colors duration-200'
                                     />
                                 </a>
-                                <p className='text-moss-text-secondary text-sm leading-relaxed'>
+                                <p className='text-ink-body text-sm leading-relaxed'>
                                     A single-page marketing site for a licensed massage therapist in
                                     Port Angeles, WA, built from an approved design mockup. Astro
                                     prerenders the page to static HTML with no framework runtime, and a
@@ -354,7 +354,7 @@ const Projects = () => {
                             </div>
 
                             <div className='flex flex-col gap-2'>
-                                <h4 className='text-moss-green font-semibold text-xs uppercase tracking-widest font-mono'>
+                                <h4 className='text-link font-semibold text-xs uppercase tracking-widest font-mono'>
                                     Key Challenges Solved
                                 </h4>
                                 <ul className='flex flex-col gap-1.5'>
@@ -364,7 +364,7 @@ const Projects = () => {
                                         'Replaced Cal.com\'s auto-binding, which sometimes let the link through and loaded cal.com in the page, with a custom click handler that opens the booking popup and cancels the link. Early clicks are queued, and the plain link still works without JavaScript.',
                                         'Met WCAG 2.2 AA and Washington State requirements: a contrast audit of every brand color pairing, keyboard focus kept clear of the cookie banner, the therapist\'s license number shown as state law requires, and a My Health My Data Act privacy notice.',
                                     ].map((item) => (
-                                        <li key={item} className='text-moss-text-primary text-sm flex items-start gap-2'>
+                                        <li key={item} className='text-ink-heading text-sm flex items-start gap-2'>
                                             <Bullet />
                                             {item}
                                         </li>
@@ -379,7 +379,7 @@ const Projects = () => {
                                     href='https://mtnmedmassage.com/'
                                     target='_blank'
                                     rel='noopener noreferrer'
-                                    className='bg-moss-amber hover:bg-moss-amber-bright text-moss-deep font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
+                                    className='bg-accent hover:bg-accent-hover text-white font-semibold px-4 py-2 rounded-lg transition-colors duration-200 text-sm'
                                 >
                                     Live Site →
                                 </a>

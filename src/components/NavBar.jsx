@@ -13,8 +13,8 @@ const links = [
 
 const navLinkClass = ({ isActive }) => 
     isActive
-        ? 'text-moss-green font-semibold'
-        : 'text-moss-text-secondary hover:text-moss-green-bright transition-colors duration-200'
+        ? 'text-link font-semibold'
+        : 'text-ink-body hover:text-link-hover transition-colors duration-200'
 
 const NavBar = () => {
 
@@ -32,11 +32,11 @@ const NavBar = () => {
 }, []);
 
     return (
-        <nav ref={menuRef} className='sticky top-0 z-50 bg-moss-surface/90 backdrop-blur-sm border-b border-moss-border-subtle px-6 py-4'>
+        <nav ref={menuRef} className='sticky top-0 z-50 bg-surface-page border-b border-line px-6 py-4'>
             <div className='max-w-5xl mx-auto flex items-center justify-between'>
                 <NavLink to='/' className='flex items-center gap-2'>
                     <img src={Logo} alt="MK logo" className="h-8 w-8"/>
-                    <span className='text-moss-green font-bold text-lg tracking-wide'>Michael Kaffel</span>
+                    <span className='text-link font-bold text-lg tracking-wide'>Michael Kaffel</span>
                 </NavLink>
 
                 {/* Desktop links */}
@@ -52,7 +52,7 @@ const NavBar = () => {
 
                     {/* Hamburger button - mobile only */}
                 <button
-                    className='md:hidden text-moss-text-primary hover:text-moss-green transition-colors'
+                    className='md:hidden text-ink-heading hover:text-link transition-colors'
                     onClick={() => setMenuOpen(prev => !prev)}
                     aria-label='Toggle menu'
                 >
