@@ -2,61 +2,85 @@
 <html>
 <head>
 <meta charset="utf-8">
+<!-- Share image template: rendered by render.sh at 1200x630 (link previews) and
+     1:1, 4:3, 16:9 (JSON-LD). Mirrors the home hero: forest photo, cream text,
+     plus the headshot in a circle. -->
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 100vw; height: 100vh; overflow: hidden; }
   body {
     font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: #fbf7f0;
+    background: url(../../src/assets/images/hero-bg.webp) 30% 50% / cover;
     display: flex;
+    align-items: center;
   }
-  .photo {
-    background: url(../../src/assets/images/hero-bg.webp) center / cover;
-    flex: 0 0 42%;
+  /* Soft shade behind the text only, so it holds up at thumbnail size.
+     (The site hero has no overlay; previews are much smaller.) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20,26,20,.55) 0%, rgba(20,26,20,.35) 45%, rgba(20,26,20,0) 70%);
   }
-  .panel {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 72px 0 64px;
-    border-left: 6px solid #a85a33;
+  .text { position: relative; padding-left: 80px; }
+  .logo {
+    width: 120px; height: 120px; margin: 0 0 6px -20px;
+    /* moss logo recolored to the cream on-image color */
+    filter: brightness(0) invert(96%) sepia(6%) saturate(400%) hue-rotate(340deg);
   }
-  .logo { width: 140px; height: 140px; margin: 0 0 12px -22px; }
-  h1 { color: #16323e; font-size: 76px; font-weight: 800; line-height: 1.02; letter-spacing: -1.5px; }
-  h2 { color: #3b6b78; font-size: 34px; font-weight: 600; margin-top: 18px; line-height: 1.2; }
-  .rule { width: 120px; height: 3px; background: #cf8b68; margin: 34px 0 24px; }
-  .url { color: #3e4c52; font: 500 24px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 3px; text-transform: uppercase; }
+  h1 { color: #fbf7f0; font-size: 92px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+  h2 { color: #b9c8b4; font-size: 44px; font-weight: 600; margin-top: 20px; }
+  .url {
+    color: #fbf7f0; margin-top: 34px;
+    font: 500 24px ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+  .me {
+    position: fixed;
+    right: 60px; top: 50%; transform: translateY(-50%);
+    border-radius: 50%;
+    border: 6px solid #fbf7f0;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    background: url(headshot.jpg) no-repeat;
+  }
 
-  /* square and 4:3 crops: photo on top, text below */
-  body.stack { flex-direction: column; }
-  body.stack .photo { flex: 0 0 38%; background-position: 40% 50%; }
-  body.stack .panel { border-left: 0; border-top: 6px solid #a85a33; padding: 0 90px; }
-  body.stack .panel { align-items: center; text-align: center; }
-  body.stack .logo { width: 190px; height: 190px; margin: 0 0 8px; }
-  body.stack h1 { font-size: 112px; letter-spacing: -2px; }
-  body.stack h2 { font-size: 48px; margin-top: 26px; }
-  body.stack .rule { margin: 44px 0 30px; width: 160px; }
-  body.stack .url { font-size: 30px; }
-  body.r43 .photo { flex-basis: 32%; }
-  body.r43 .logo { width: 150px; height: 150px; }
-  body.r43 h1 { font-size: 100px; }
-  body.r43 h2 br { display: none; }
+  /* square and 4:3: headshot on top, text centered below */
+  body.stack { flex-direction: column; justify-content: flex-end; align-items: center; background-position: 72% 50%; }
+  body.stack::before {
+    background: linear-gradient(0deg, rgba(20,26,20,.6) 0%, rgba(20,26,20,.4) 45%, rgba(20,26,20,0) 75%);
+  }
+  body.stack .text { padding: 0 0 9vh; text-align: center; }
+  body.stack .logo { display: none; }
+  body.stack h1 { font-size: 104px; }
+  body.stack .me { right: auto; left: 50%; top: 7vh; transform: translateX(-50%); }
 </style>
 </head>
 <body>
-  <div class="photo"></div>
-  <div class="panel">
+  <div class="me"></div>
+  <div class="text">
     <img class="logo" src="../../src/assets/images/mk-logo-transparent-moss.svg" alt="">
     <h1>Michael Kaffel</h1>
-    <h2>Web Designer <br>&amp; Developer</h2>
-    <div class="rule"></div>
+    <h2>Web Designer &amp; Developer</h2>
     <p class="url">michaelkaffel.com</p>
   </div>
   <script>
-    const r = innerWidth / innerHeight;
-    if (r < 1.5) document.body.classList.add('stack');
-    if (r > 1.2 && r < 1.5) document.body.classList.add('r43');
+    const W = innerWidth, H = innerHeight;
+    const stack = W / H < 1.5;
+    if (stack) document.body.classList.add('stack');
+
+    // Circle size, then zoom and position the headshot so the head (beanie to
+    // beard) fills ~78% of the circle with the face in the middle.
+    // headshot.jpg is 1200x1500; the head spans ~53% of its height, centered
+    // at 51% across and 55% down.
+    const D = stack ? Math.min(480, H * 0.4) : Math.min(420, H * 0.67);
+    const imgH = (0.78 * D) / 0.53, imgW = imgH * 0.8;
+    const me = document.querySelector('.me');
+    Object.assign(me.style, {
+      width: D + 'px',
+      height: D + 'px',
+      backgroundSize: `${imgW}px ${imgH}px`,
+      backgroundPosition: `${D / 2 - 0.51 * imgW}px ${D / 2 - 0.55 * imgH}px`,
+    });
   </script>
 </body>
 </html>
