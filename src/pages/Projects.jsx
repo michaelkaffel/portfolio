@@ -5,7 +5,7 @@ import ocmScreenshot from '../assets/images/ocm-home.webp';
 import pinkPonyScreenshot from '../assets/images/pink-pony-home.webp';
 import rbScreenshot from '../assets/images/rb-home.webp';
 import mmmScreenshot from '../assets/images/mmm-home.webp';
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageMeta from '../hooks/usePageMeta';
 import Bullet from '../components/Bullet';
 
 
@@ -16,7 +16,10 @@ const pinkPonyStack = ['Next.js', 'TypeScript', 'CSS Modules', 'Cloudflare Pages
 const mmmStack = ['Astro', 'TypeScript', 'Cloudflare Workers', 'Cloudflare Turnstile', 'Resend', 'Cal.com', 'Google Analytics 4']
 
 const Projects = () => {
-    useDocumentTitle('Projects');
+    usePageMeta({
+        title: 'Projects',
+        description: 'Client websites for Pink Pony Cafe, Mountain Medicine Massage, Owl Chrysalis Medicine and Rethinking Broken, plus the full-stack app Where Was That.',
+    });
 
     return (
         <div className='min-h-screen'>

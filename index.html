@@ -2,9 +2,103 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Michael Kaffel</title>
+    <!-- Every route is served this file (SPA rewrite), so these are what link
+         previews see for any URL. usePageMeta updates title, description and
+         canonical per page in the browser; keep the defaults in sync with it. -->
+    <title>Michael Kaffel | Web Designer &amp; Developer, Port Angeles WA</title>
+    <meta name="description" content="Web designer and developer in Port Angeles, WA. Websites for small businesses like Pink Pony Cafe and Mountain Medicine Massage, plus full-stack and QA work." />
+    <meta name="author" content="Michael Kaffel" />
+    <!-- allow Google to show a large image thumbnail -->
+    <meta name="robots" content="max-image-preview:large" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <!-- Google's search-result icon wants >= 48px, a multiple of 48 -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#fbf7f0" />
+
+    <!-- No og:url: on a shared /projects link it would send people to the home page.
+         Without it, platforms use the URL that was shared. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Michael Kaffel" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Michael Kaffel | Web Designer &amp; Developer" />
+    <meta property="og:description" content="Custom websites for small businesses, including Pink Pony Cafe, Mountain Medicine Massage, Owl Chrysalis Medicine and Rethinking Broken, plus full-stack apps backed by end-to-end tests." />
+    <meta property="og:image" content="https://michaelkaffel.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Michael Kaffel, Web Designer &amp; Developer: the MK mountain logo beside a moss-covered tree trunk in an autumn forest. michaelkaffel.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://michaelkaffel.com/#website",
+            "url": "https://michaelkaffel.com/",
+            "name": "Michael Kaffel",
+            "publisher": { "@id": "https://michaelkaffel.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://michaelkaffel.com/#person",
+            "name": "Michael Kaffel",
+            "url": "https://michaelkaffel.com/",
+            "jobTitle": "Web Designer & Developer",
+            "description": "Web designer and developer in Port Angeles, WA, building custom websites for small businesses through Down By The River Development, with a background in full-stack development and over six years of QA.",
+            "image": [
+              "https://michaelkaffel.com/og-image-1x1.jpg",
+              "https://michaelkaffel.com/og-image-4x3.jpg",
+              "https://michaelkaffel.com/og-image-16x9.jpg"
+            ],
+            "sameAs": [
+              "https://github.com/michaelkaffel",
+              "https://www.linkedin.com/in/michaelkaffel/"
+            ],
+            "homeLocation": {
+              "@type": "Place",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Port Angeles",
+                "addressRegion": "WA",
+                "addressCountry": "US"
+              }
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Down By The River Development",
+              "url": "https://downbyriverdev.com/"
+            },
+            "knowsAbout": [
+              "Web design",
+              "Web development",
+              "Small business websites",
+              "Branding",
+              "Quality assurance",
+              "End-to-end testing",
+              "Playwright",
+              "pytest",
+              "React",
+              "Next.js",
+              "Node.js",
+              "Express",
+              "Python",
+              "Flask",
+              "Django",
+              "SQL",
+              "PostgreSQL",
+              "MongoDB",
+              "Docker",
+              "CI/CD"
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

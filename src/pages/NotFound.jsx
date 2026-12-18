@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageMeta from '../hooks/usePageMeta';
 
 const NotFound = () => {
-    useDocumentTitle('Page Not Found');
+    usePageMeta({ title: 'Page Not Found', noindex: true });
 
     return (
         <div className='min-h-screen'>

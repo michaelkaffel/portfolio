@@ -1,6 +1,6 @@
 import ShimmerTags from '../components/ShimmerTags';
 import e2eDemo from '../assets/videos/e2e-test-demo.mp4'
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageMeta from '../hooks/usePageMeta';
 import Bullet from '../components/Bullet';
 
 const tools = [
@@ -9,7 +9,10 @@ const tools = [
 ];
 
 const QATesting = () => {
-    useDocumentTitle('QA & Testing');
+    usePageMeta({
+        title: 'QA & Testing',
+        description: 'How Michael Kaffel approaches quality: Playwright end-to-end suites, manual release testing, cross-browser checks and bug reports with full repro steps.',
+    });
 
     return (
         <div className='min-h-screen'>
