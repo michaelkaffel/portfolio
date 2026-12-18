@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import headshot from '../assets/images/headshot.webp';
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageMeta from '../hooks/usePageMeta';
 import Bullet from '../components/Bullet';
 
 const skills = {
@@ -24,7 +24,10 @@ const skills = {
 
 const About = () => {
 
-    useDocumentTitle('About');
+    usePageMeta({
+        title: 'About',
+        description: 'Web designer and developer in Port Angeles, WA, building small-business sites through Down By The River Development, with six years of QA behind him.',
+    });
     
     return (
         <div className='min-h-screen'>

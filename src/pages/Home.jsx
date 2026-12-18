@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageMeta from '../hooks/usePageMeta';
 import heroBg from '../assets/images/hero-bg.webp';
 import {
     SiReact, SiNodedotjs, SiExpress, SiMongodb,
@@ -29,7 +29,7 @@ const skills = [
 ];
 
 const Home = () => {
-    useDocumentTitle('Home');
+    usePageMeta();
 
     return (
         <div >

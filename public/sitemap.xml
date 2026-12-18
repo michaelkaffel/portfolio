@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Keep in step with the routes in src/router. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://michaelkaffel.com/</loc></url>
+  <url><loc>https://michaelkaffel.com/about</loc></url>
+  <url><loc>https://michaelkaffel.com/projects</loc></url>
+  <url><loc>https://michaelkaffel.com/qa-testing</loc></url>
+  <url><loc>https://michaelkaffel.com/contact</loc></url>
+</urlset>

@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import useDocumentTitle from '../hooks/useDocumentTitle';
+import usePageMeta from '../hooks/usePageMeta';
 
 const initialForm = { from_name: '', from_email: '', subject: '', message: '' };
 
 const Contact = () => {
-    useDocumentTitle('Contact');
+    usePageMeta({
+        title: 'Contact',
+        description: 'Contact Michael Kaffel about a website for your small business, or about a QA, back-end or full-stack role.',
+    });
 
     const [form, setForm] = useState(initialForm);
     const [status, setStatus] = useState('idle'); // idle | sending | sent | error
